@@ -1,0 +1,171 @@
+<UserControl x:Class="UrdabrumSync.Views.SyncSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="600">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2" FontWeight="Bold" FontSize="16" Text="UrdabrumSync v1 Settings" Margin="0,0,0,16"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Device Name"/>
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="8,3,0,3" Text="{Binding Settings.DeviceName, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Device ID"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Margin="8,3,0,3" Text="{Binding Settings.DeviceId, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Provider Type"/>
+            <ComboBox Grid.Row="3" Grid.Column="1" Margin="8,3,0,3" x:Name="ProviderTypeCombo" SelectedItem="{Binding Settings.ProviderType}"/>
+
+            <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Folder Path"/>
+            <TextBox Grid.Row="4" Grid.Column="1" Margin="8,3,0,3" Text="{Binding Settings.FolderPath, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="Manual Trigger"/>
+            <CheckBox Grid.Row="5" Grid.Column="1" Margin="8,3,0,3" IsChecked="{Binding Settings.Manual}"/>
+
+            <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Text="Sync On Startup"/>
+            <CheckBox Grid.Row="6" Grid.Column="1" Margin="8,3,0,3" IsChecked="{Binding Settings.OnStartup}"/>
+
+            <TextBlock Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" Text="Sync On Game Stopped"/>
+            <CheckBox Grid.Row="7" Grid.Column="1" Margin="8,3,0,3" IsChecked="{Binding Settings.OnGameStopped}"/>
+
+            <TextBlock Grid.Row="8" Grid.Column="0" VerticalAlignment="Center" Text="Sync On Library Updated"/>
+            <CheckBox Grid.Row="8" Grid.Column="1" Margin="8,3,0,3" IsChecked="{Binding Settings.OnLibraryUpdatedDebounced}"/>
+
+            <TextBlock Grid.Row="9" Grid.Column="0" VerticalAlignment="Center" Text="Media Sync Mode"/>
+            <ComboBox Grid.Row="9" Grid.Column="1" Margin="8,3,0,3" x:Name="MediaSyncModeCombo" SelectedItem="{Binding Settings.MediaSyncMode}"/>
+
+            <TabControl Grid.Row="10" Grid.ColumnSpan="2" Margin="0,10,0,6" MinHeight="178">
+                <TabItem Header="Import">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <CheckBox Grid.Row="0" Margin="0,2,0,2" IsChecked="{Binding Settings.ImportCoreData}" Content="Import Core Data"/>
+                        <CheckBox Grid.Row="1" Margin="0,2,0,2" IsChecked="{Binding Settings.ImportGameActivityData}" Content="Import GameActivity Data"/>
+                        <CheckBox Grid.Row="2" Margin="0,2,0,2" IsChecked="{Binding Settings.ImportTaxonomyData}" Content="Import Taxonomy Data (tags/genres/publishers/platforms)"/>
+                        <CheckBox Grid.Row="3" Margin="0,2,0,2" IsChecked="{Binding Settings.ImportMediaData}" Content="Import Media Data (uses Media Sync Mode)"/>
+                        <Expander Grid.Row="4" Margin="0,8,0,0" Header="Core Field Controls">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="230">
+                                <UniformGrid Columns="2" Margin="6">
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreName}" Content="Name"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreSortingName}" Content="Sorting Name"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreDescription}" Content="Description"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreNotes}" Content="Notes"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreVersion}" Content="Version"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreReleaseDate}" Content="Release Date"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCorePlaytime}" Content="Playtime"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCorePlayCount}" Content="Play Count"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreLastActivity}" Content="Last Activity"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreCompletionStatus}" Content="Completion Status"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreUserScore}" Content="User Score"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreFavorite}" Content="Favorite"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreHidden}" Content="Hidden"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreTagIds}" Content="Tag IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreCategoryIds}" Content="Category IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreGenreIds}" Content="Genre IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreFeatureIds}" Content="Feature IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreSeriesIds}" Content="Series IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreDeveloperIds}" Content="Developer IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCorePublisherIds}" Content="Publisher IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCoreRegionIds}" Content="Region IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ImportCorePlatformIds}" Content="Platform IDs"/>
+                                </UniformGrid>
+                            </ScrollViewer>
+                        </Expander>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Export">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <CheckBox Grid.Row="0" Margin="0,2,0,2" IsChecked="{Binding Settings.ExportCoreData}" Content="Export Core Data"/>
+                        <CheckBox Grid.Row="1" Margin="0,2,0,2" IsChecked="{Binding Settings.ExportGameActivityData}" Content="Export GameActivity Data"/>
+                        <CheckBox Grid.Row="2" Margin="0,2,0,2" IsChecked="{Binding Settings.ExportTaxonomyData}" Content="Export Taxonomy Data (tags/genres/publishers/platforms)"/>
+                        <CheckBox Grid.Row="3" Margin="0,2,0,2" IsChecked="{Binding Settings.ExportMediaData}" Content="Export Media Data (uses Media Sync Mode)"/>
+                        <Expander Grid.Row="4" Margin="0,8,0,0" Header="Core Field Controls">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="230">
+                                <UniformGrid Columns="2" Margin="6">
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreName}" Content="Name"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreSortingName}" Content="Sorting Name"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreDescription}" Content="Description"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreNotes}" Content="Notes"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreVersion}" Content="Version"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreReleaseDate}" Content="Release Date"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCorePlaytime}" Content="Playtime"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCorePlayCount}" Content="Play Count"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreLastActivity}" Content="Last Activity"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreCompletionStatus}" Content="Completion Status"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreUserScore}" Content="User Score"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreFavorite}" Content="Favorite"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreHidden}" Content="Hidden"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreTagIds}" Content="Tag IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreCategoryIds}" Content="Category IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreGenreIds}" Content="Genre IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreFeatureIds}" Content="Feature IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreSeriesIds}" Content="Series IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreDeveloperIds}" Content="Developer IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCorePublisherIds}" Content="Publisher IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCoreRegionIds}" Content="Region IDs"/>
+                                    <CheckBox Margin="0,2,10,2" IsChecked="{Binding Settings.ExportCorePlatformIds}" Content="Platform IDs"/>
+                                </UniformGrid>
+                            </ScrollViewer>
+                        </Expander>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <TextBlock Grid.Row="11" Grid.Column="0" VerticalAlignment="Center" Text="Conflict Queue Enabled"/>
+            <CheckBox Grid.Row="11" Grid.Column="1" Margin="8,3,0,3" IsChecked="{Binding Settings.ConflictQueueEnabled}"/>
+
+            <TextBlock Grid.Row="12" Grid.Column="0" VerticalAlignment="Center" Text="GameActivity Write Mode"/>
+            <ComboBox Grid.Row="12" Grid.Column="1" Margin="8,3,0,3" x:Name="GameActivityWriteModeCombo" SelectedValue="{Binding Settings.GameActivityWriteMode}" SelectedValuePath="Value" DisplayMemberPath="Label"/>
+
+            <TextBlock Grid.Row="13" Grid.Column="0" VerticalAlignment="Center" Text="Show Sync Devices Tab *"/>
+            <CheckBox Grid.Row="13" Grid.Column="1" Margin="8,3,0,3" IsChecked="{Binding Settings.EnableSyncDevicesTab}"/>
+
+            <TextBlock Grid.Row="14" Grid.Column="0" VerticalAlignment="Center" Text="Remote Snapshot Sync Mode"/>
+            <ComboBox Grid.Row="14" Grid.Column="1" Margin="8,3,0,3" x:Name="RemoteSnapshotSyncModeCombo" SelectedValue="{Binding Settings.RemoteSnapshotSyncMode}" SelectedValuePath="Value" DisplayMemberPath="Label"/>
+
+            <TextBlock Grid.Row="15"
+                       Grid.Column="1"
+                       Margin="8,0,0,8"
+                       Opacity="0.75"
+                       FontStyle="Italic"
+                       Text="* Changes to this option are applied after restarting Playnite.
+API bridge mode needs forked GameActivity with ExternalSyncBridge."/>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

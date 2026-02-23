@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RootNamespace>UrdabrumSync</RootNamespace>
+    <AssemblyName>UrdabrumSync</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PlayniteSDK" Version="6.15.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="extension.yaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CreatePlaynitePextPackage" AfterTargets="Build">
+    <PropertyGroup>
+      <PlaynitePackageDir>$(TargetDir)playnite-package\</PlaynitePackageDir>
+      <PlaynitePackageFile>$(TargetDir)$(AssemblyName).pext</PlaynitePackageFile>
+      <ManifestModule>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\extension.yaml')), '(?m)^Module:\s*(.+)\s*$').Groups[1].Value)</ManifestModule>
+      <ManifestIcon>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\extension.yaml')), '(?m)^Icon:\s*(.+)\s*$').Groups[1].Value)</ManifestIcon>
+      <ManifestModulePath>$(TargetDir)$(ManifestModule)</ManifestModulePath>
+      <ManifestIconPath>$(MSBuildProjectDirectory)\$(ManifestIcon)</ManifestIconPath>
+    </PropertyGroup>
+
+    <Error Condition="'$(ManifestModule)' == ''" Text="extension.yaml is missing Module entry." />
+    <Error Condition="!Exists('$(ManifestModulePath)')" Text="Module binary from extension.yaml was not found: $(ManifestModulePath)" />
+    <Error Condition="'$(ManifestIcon)' == ''" Text="extension.yaml is missing Icon entry." />
+    <Error Condition="!Exists('$(ManifestIconPath)')" Text="Icon from extension.yaml was not found: $(ManifestIconPath)" />
+
+    <RemoveDir Directories="$(PlaynitePackageDir)" />
+    <MakeDir Directories="$(PlaynitePackageDir)" />
+
+    <ItemGroup>
+      <PlaynitePackageContent Include="$(ManifestModulePath)" />
+      <PlaynitePackageContent Include="@(ReferenceCopyLocalPaths)"
+                              Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll' and '%(ReferenceCopyLocalPaths.FileName)%(ReferenceCopyLocalPaths.Extension)' != 'Playnite.SDK.dll'" />
+      <PlaynitePackageContent Include="$(MSBuildProjectDirectory)\extension.yaml" />
+      <PlaynitePackageContent Include="$(ManifestIconPath)" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(PlaynitePackageContent)" DestinationFolder="$(PlaynitePackageDir)" SkipUnchangedFiles="true" />
+    <Delete Files="$(PlaynitePackageFile)" Condition="Exists('$(PlaynitePackageFile)')" />
+    <ZipDirectory SourceDirectory="$(PlaynitePackageDir)" DestinationFile="$(PlaynitePackageFile)" Overwrite="true" />
+    <Message Importance="High" Text="Playnite package created: $(PlaynitePackageFile)" />
+  </Target>
+
+</Project>
+

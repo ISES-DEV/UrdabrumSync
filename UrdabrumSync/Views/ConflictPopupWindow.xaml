@@ -1,0 +1,274 @@
+<UserControl x:Class="UrdabrumSync.Views.ConflictPopupWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="1100"
+             MinHeight="620"
+             Background="#0D1521"
+             Foreground="#EAF3FF">
+    <UserControl.Resources>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2A66A6"/>
+            <Setter Property="BorderBrush" Value="#3C87D8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="MinWidth" Value="110"/>
+        </Style>
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#E8F2FF"/>
+            <Setter Property="Background" Value="#1E2C3D"/>
+            <Setter Property="BorderBrush" Value="#32506E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="MinWidth" Value="84"/>
+        </Style>
+        <Style x:Key="ChoiceCardStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#335E7FA5"/>
+            <Setter Property="Background" Value="#1A2030"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+        <Style x:Key="ValueTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,2,0,0"/>
+        </Style>
+        <Style x:Key="HeaderFilterButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Background" Value="#1E2C3D"/>
+            <Setter Property="BorderBrush" Value="#32506E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#EAF3FF"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Content" Value="&#xE71C;"/>
+            <Setter Property="ToolTip" Value="Filter"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Conflicts Detected" FontSize="24" FontWeight="Bold" Margin="0,0,0,8"/>
+        <Border Grid.Row="1" CornerRadius="8" Padding="10" Margin="0,0,0,10" BorderThickness="1" BorderBrush="#335E7FA5" Background="#22101C2A">
+            <TextBlock x:Name="SummaryText"/>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.95*"/>
+                <ColumnDefinition Width="1.45*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="0,0,10,0">
+                <DataGrid x:Name="ConflictsGrid"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          SelectionChanged="ConflictsGrid_SelectionChanged"
+                          GridLinesVisibility="Horizontal"
+                          AlternatingRowBackground="#152131"
+                          RowBackground="#101722"
+                          Foreground="#F0F6FF"
+                          BorderBrush="#335E7FA5"
+                          BorderThickness="1"
+                          FontSize="13"
+                          RowHeaderWidth="0">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="1.2*">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <DockPanel LastChildFill="False">
+                                        <TextBlock Text="Game" VerticalAlignment="Center"/>
+                                        <Button Style="{StaticResource HeaderFilterButtonStyle}" Click="GameFilter_Click"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding GameName}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Width="0.9*">
+                            <DataGridTemplateColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <DockPanel LastChildFill="False">
+                                        <TextBlock Text="Field" VerticalAlignment="Center"/>
+                                        <Button Style="{StaticResource HeaderFilterButtonStyle}" Click="FieldFilter_Click"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.HeaderTemplate>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Conflict.FieldName}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Remote Device" Binding="{Binding RemoteDevice}" Width="1.1*"/>
+                        <DataGridTextColumn Header="Problem" Binding="{Binding Problem}" Width="1.2*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Conflict.Status}" Width="0.8*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <Border Grid.Column="1" CornerRadius="8" Padding="12" BorderThickness="1" BorderBrush="#335E7FA5" Background="#121B2A">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="58" Height="58" CornerRadius="6" BorderBrush="#335E7FA5" BorderThickness="1" Background="#0F1622" Margin="0,0,10,0">
+                            <Image x:Name="GameIconImage" Stretch="UniformToFill"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="GameNameText" FontSize="18" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ProblemText" Margin="0,4,0,0" Opacity="0.9"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" x:Name="ConflictKeyText" Margin="0,10,0,0" Opacity="0.8" TextWrapping="Wrap"/>
+
+                    <Border Grid.Row="2"
+                            CornerRadius="8"
+                            Padding="10"
+                            BorderThickness="1"
+                            BorderBrush="#3B6C95"
+                            Background="#1A2A3D"
+                            Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Field To Resolve" Opacity="0.85" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="FieldNameText" FontSize="22" FontWeight="Bold" Margin="0,2,0,2"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Row="3" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource ChoiceCardStyle}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,6" LastChildFill="False">
+                                    <TextBlock Text="Keep Actual (Local)" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                                    <Border x:Name="LocalNewerBadge"
+                                            Visibility="Collapsed"
+                                            DockPanel.Dock="Right"
+                                            Background="#246B38"
+                                            BorderBrush="#3FB864"
+                                            BorderThickness="1"
+                                            CornerRadius="10"
+                                            Padding="8,2,8,2">
+                                        <TextBlock Text="NEWER" FontSize="11" FontWeight="Bold" Foreground="#E6FFE7"/>
+                                    </Border>
+                                </DockPanel>
+                                <Border Background="#0E1623" BorderBrush="#2C4A67" BorderThickness="1" CornerRadius="6" Padding="8" MinHeight="86">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  MaxHeight="120">
+                                        <TextBlock x:Name="LocalValueText" Style="{StaticResource ValueTextStyle}"/>
+                                    </ScrollViewer>
+                                </Border>
+                                <TextBlock x:Name="LocalTimestampText" Margin="0,8,0,0" Opacity="0.75"/>
+                                <Button Style="{StaticResource PrimaryButtonStyle}" Content="Keep Actual" Margin="0,10,0,0" Click="KeepLocal_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource ChoiceCardStyle}" Margin="10,0,0,0">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,6" LastChildFill="False">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="Keep New (Remote)" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <Border x:Name="RemoteDeviceTag"
+                                                Margin="8,0,0,0"
+                                                Padding="8,2,8,2"
+                                                CornerRadius="10"
+                                                Background="#1E3B5A"
+                                                BorderBrush="#3C87D8"
+                                                BorderThickness="1">
+                                            <TextBlock x:Name="RemoteDeviceTagText"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#DFF0FF"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <Border x:Name="RemoteNewerBadge"
+                                            Visibility="Collapsed"
+                                            DockPanel.Dock="Right"
+                                            Background="#246B38"
+                                            BorderBrush="#3FB864"
+                                            BorderThickness="1"
+                                            CornerRadius="10"
+                                            Padding="8,2,8,2">
+                                        <TextBlock Text="NEWER" FontSize="11" FontWeight="Bold" Foreground="#E6FFE7"/>
+                                    </Border>
+                                </DockPanel>
+                                <Border Background="#0E1623" BorderBrush="#2C4A67" BorderThickness="1" CornerRadius="6" Padding="8" MinHeight="86">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled"
+                                                  MaxHeight="120">
+                                        <TextBlock x:Name="RemoteValueText" Style="{StaticResource ValueTextStyle}"/>
+                                    </ScrollViewer>
+                                </Border>
+                                <TextBlock x:Name="RemoteTimestampText" Margin="0,8,0,0" Opacity="0.75"/>
+                                <Button Style="{StaticResource PrimaryButtonStyle}" Content="Keep New" Margin="0,10,0,0" Click="KeepRemote_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,12,0,0">
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Use Newest" Click="UseNewest_Click"/>
+                        <Button Style="{StaticResource SecondaryButtonStyle}" Content="Decide Later" Click="DecideLater_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border x:Name="EmptyStatePanel"
+                    Background="#22101C2A"
+                    BorderBrush="#335E7FA5"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="No conflicts right now." FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Run sync on another device or refresh to check again." Margin="0,6,0,0" Opacity="0.85"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <DockPanel Grid.Row="3" Margin="0,12,0,0" LastChildFill="False">
+            <CheckBox x:Name="ApplyToSimilarCheck"
+                      VerticalAlignment="Center"
+                      Foreground="#EAF3FF"
+                      Margin="0,0,12,0"
+                      DockPanel.Dock="Left"
+                      Content="Apply to all similar (same domain + field)"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Refresh" Click="Refresh_Click"/>
+                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Close" Margin="0" Click="Close_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>

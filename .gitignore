@@ -1,0 +1,18 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Local artifacts and temp
+artifacts/
+.tmp/
+tests/.state/
+
+# IDE / local settings
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,103 @@
+<UserControl x:Class="UrdabrumSync.Views.SyncInfoPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="540"
+             MinHeight="320"
+             Background="#0D1521"
+             Foreground="#EAF3FF">
+    <UserControl.Resources>
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="BorderBrush" Value="#335E7FA5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#22101C2A"/>
+        </Style>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2A66A6"/>
+            <Setter Property="BorderBrush" Value="#3C87D8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#E8F2FF"/>
+            <Setter Property="Background" Value="#1E2C3D"/>
+            <Setter Property="BorderBrush" Value="#32506E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="16" Background="#0D1521">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <Border Width="30" Height="30" CornerRadius="6" Background="#1E2C3D" BorderBrush="#3C87D8" BorderThickness="1" VerticalAlignment="Center">
+                <TextBlock Text="&#xE895;"
+                           FontFamily="Segoe MDL2 Assets"
+                           Foreground="#EAF3FF"
+                           FontSize="16"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="0,2,0,0"/>
+            </Border>
+            <TextBlock Text="urdabrumSync Info" FontSize="24" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Last Sync Result" FontWeight="SemiBold" Opacity="0.9" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="LastResultText" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                    <TextBlock Text="Pending Conflicts" FontWeight="SemiBold" Opacity="0.9" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="PendingCountText" FontSize="18" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="2"
+                  x:Name="DevicesGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  GridLinesVisibility="Horizontal"
+                  AlternatingRowBackground="#151E2B"
+                  RowBackground="#101722"
+                  Foreground="#F0F6FF"
+                  BorderBrush="#335E7FA5"
+                  BorderThickness="1"
+                  FontSize="13"
+                  RowHeaderWidth="0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Device Name" Binding="{Binding DeviceName}" Width="1.2*"/>
+                <DataGridTextColumn Header="Device ID" Binding="{Binding DeviceId}" Width="2.2*"/>
+                <DataGridTextColumn Header="Last Seen (UTC)" Binding="{Binding LastSeenUtc, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="1.4*"/>
+                <DataGridTextColumn Header="Last Sync (UTC)" Binding="{Binding LastSuccessfulSyncUtc, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="1.4*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{StaticResource PrimaryButtonStyle}" Content="Open Conflicts" MinWidth="160" Click="OpenConflictPopup_Click"/>
+            <Button Style="{StaticResource SecondaryButtonStyle}" Content="Refresh Devices" MinWidth="130" Click="Refresh_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
